@@ -29,7 +29,7 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Runtime dependency: `civiccore==0.3.0`.
+Runtime dependency: `townlight-core==1.3.0.dev2`. The `GET /health` response preserves the existing `civiccore_version` field name for compatibility.
 
 Primary endpoints:
 

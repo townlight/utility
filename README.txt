@@ -11,6 +11,8 @@ Install:
     python -m pip install -e ".[dev]"
     python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 
+Current candidate dependency: townlight-core==1.3.0.dev2. The /health payload keeps the existing civiccore_version field name for compatibility.
+
 Townlight Utilities v0.1.1 is pinned to civiccore==0.3.0.
 
 Optional workpaper persistence is available with CIVICUTILITY_WORKPAPER_DB_URL. Set it to a SQLAlchemy database URL to store CSR-safe account snapshots and service-request intake drafts for later review. If unset, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.

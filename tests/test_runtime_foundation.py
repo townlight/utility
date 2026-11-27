@@ -20,7 +20,7 @@ def test_health_reports_civiccore_pin():
         "status": "ok",
         "service": "civicutility",
         "version": "0.2.0",
-        "civiccore_version": "0.3.0",
+        "civiccore_version": "1.3.0.dev2",
     }
 
 
@@ -28,7 +28,7 @@ def test_public_ui_contains_version_boundaries_and_dependency():
     text = client.get("/civicutility").text
     assert "Townlight Utilities v0.2.0" in text
     assert "No utility billing" in text
-    assert "civiccore==0.3.0" in text
+    assert "townlight-core==1.3.0.dev2" in text
 
 
 def test_api_endpoints_return_deterministic_payloads():

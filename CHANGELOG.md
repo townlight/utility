@@ -7,6 +7,10 @@
 - Offline candidate staff workflow to open an original 311 request about payment options, select an approved immutable city-policy version, save private notes and a draft, and approve one single cited reply with idempotent retries and a durable outbox/trace.
 - No money processing, billing-system write, payment approval, or public release is included.
 
+### Changed
+
+- Current candidate dependency is `townlight-core==1.3.0.dev2`; the health response preserves the existing `civiccore_version` field name for compatibility.
+
 ## [0.1.1] - 2026-04-28
 
 ### Changed

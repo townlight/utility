@@ -36,7 +36,7 @@ def render_public_lookup_page() -> str:
     <h2>Architecture</h2>
     <p><strong>Resident / CSR request</strong> → Townlight Utilities deterministic API → Townlight Core foundation. External billing and Townlight 311 integrations are read/handoff roadmap items, not v0.2.0 write paths.</p>
   </section>
-  <p>Dependency: <code>civiccore==0.3.0</code>. Repo: <a href="https://github.com/townlight/utility">CivicSuite/civicutility</a>.</p>
+  <p>Dependency: <code>townlight-core==1.3.0.dev2</code>. Repo: <a href="https://github.com/townlight/utility">CivicSuite/civicutility</a>.</p>
 </main>
 </body>
 </html>

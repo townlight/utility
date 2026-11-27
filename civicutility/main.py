@@ -2,10 +2,10 @@
 
 import os
 
-from civiccore import __version__ as CIVICCORE_VERSION
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from townlight_core import __version__ as CIVICCORE_VERSION
 
 from civicutility import __version__
 from civicutility.account import summarize_account_context
