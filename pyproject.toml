@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "civicutility"
-version = "0.1.1"
+version = "0.2.0"
 description = "Townlight Utilities foundation for utility customer-service policy Q&A, account context, arrangement drafts, and service request intake."
 readme = "README.md"
 requires-python = ">=3.11"

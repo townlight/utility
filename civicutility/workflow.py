@@ -416,8 +416,8 @@ class UtilityWorkflowRepository:
                     conn.execute("ROLLBACK")
                     raise ValueError("approved or delivered workpaper is immutable")
                 if (
-                    expected_revision is not None
-                    and expected_revision != existing["revision"]
+                    expected_revision is None
+                    or expected_revision != existing["revision"]
                 ):
                     conn.execute("ROLLBACK")
                     raise ValueError("stale draft revision")

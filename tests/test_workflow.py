@@ -307,6 +307,54 @@ def test_stale_approval_and_delivered_immutability(tmp_path):
         )
 
 
+def test_existing_draft_requires_expected_revision_across_repository_instances(
+    tmp_path,
+):
+    bridge = FakeBridge()
+    first_repo, principal = ready_repo(tmp_path, bridge)
+    second_repo = new_repo(tmp_path, bridge)
+    second_repo.open_request(principal, "req-100")
+
+    created = first_repo.save_draft(
+        principal,
+        "req-100",
+        "utility-payment-options",
+        3,
+        "first body",
+        SECRET_NOTES,
+    )
+    assert created["revision"] == 1
+
+    with pytest.raises(ValueError, match="stale draft revision"):
+        second_repo.save_draft(
+            principal,
+            "req-100",
+            "utility-payment-options",
+            3,
+            "second body",
+            "different notes",
+            expected_revision=None,
+        )
+
+    preserved = first_repo.get_workpaper(principal, "req-100")
+    assert preserved["revision"] == 1
+    assert preserved["body"] == "first body"
+    assert preserved["private_notes"] == SECRET_NOTES
+    assert preserved["policy_version"] == 3
+
+    updated = second_repo.save_draft(
+        principal,
+        "req-100",
+        "utility-payment-options",
+        3,
+        "second body",
+        SECRET_NOTES,
+        expected_revision=1,
+    )
+    assert updated["revision"] == 2
+    assert updated["body"] == "second body"
+
+
 def test_request_or_resident_change_is_rejected(tmp_path):
     bridge = FakeBridge()
     repo, principal = ready_repo(tmp_path, bridge)

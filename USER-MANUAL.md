@@ -6,7 +6,19 @@
 
 Townlight Utilities helps utility customer-service representatives prepare clear, cited answers about billing policies, service rules, payment options, conservation guidance, and service-request intake. It can summarize read-only account context in a CSR-safe way, draft payment-arrangement language for staff review, prepare service-request handoffs, and optionally save account/service workpapers for later review.
 
+### 0.2.0 offline candidate staff sequence
+
+1. Open the original 311 request about payment options.
+2. Select the approved immutable city policy version.
+3. Save private notes and a draft.
+4. Approve one single cited reply; idempotent retries and the durable trace preserve one delivery record.
+5. Use local source plus real SQLite API evidence; physical-PC, signed-installation, and recovery checks remain pending.
+
+See [Utilities Workflow](docs/UTILITIES-WORKFLOW.md).
+
 Staff remain responsible for every resident-facing answer. Townlight Utilities does not approve payment arrangements, process payments, modify accounts, issue shutoff or reconnect decisions, dispatch crews, or replace the utility billing system.
+
+The standalone installation, endpoint, and architecture instructions below are historical 0.1.1 foundation, not the 0.2.0 candidate workflow.
 
 ## IT / Technical
 

@@ -1,4 +1,4 @@
-  Parked foundation — outside the released Windows suite. This repository contains exploratory/support code, not a completed Townlight product. It is not installed or supported by Windows 1.8.1.1. Historical examples, package names and dependency pins below describe this foundation and must not be used as current suite installation instructions. Use the released Windows suite, current modules and acceptance limits.
+  Offline candidate 0.2.0 — not a release. This repository contains an offline candidate beyond the parked v0.1.1 foundation. Staff can open an original 311 request about payment options, select an approved immutable city-policy version, save private notes and a draft, and approve one single cited reply with idempotent retries and a durable trace. Current evidence is local source plus real SQLite API evidence; physical PC, signed installation, and recovery remain pending. The v0.1.1 baseline paragraphs below are historical foundation, not current candidate capability. No website deployment or public release is claimed; use the released Windows suite, current modules and acceptance limits for current suite installation.
 
 Townlight Utilities
 

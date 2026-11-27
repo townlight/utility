@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - Unreleased
+
+### Added
+
+- Offline candidate staff workflow to open an original 311 request about payment options, select an approved immutable city-policy version, save private notes and a draft, and approve one single cited reply with idempotent retries and a durable outbox/trace.
+- No money processing, billing-system write, payment approval, or public release is included.
+
 ## [0.1.1] - 2026-04-28
 
 ### Changed

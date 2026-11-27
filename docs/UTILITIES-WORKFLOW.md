@@ -1,9 +1,9 @@
 # Utilities Workflow
 
-Status: offline candidate workflow beyond the parked v0.1.1 line. It adds no
-release or version change, no new infrastructure, and no public workpaper
-endpoint. Existing old runtime and public sample endpoints remain foundation
-only.
+Status: 0.2.0 offline candidate, beyond the parked v0.1.1 line. The package
+version is a new candidate version, not a release. It adds no new
+infrastructure and no public workpaper endpoint. Existing old runtime and
+public sample endpoints remain historical foundation only.
 
 ## Source and API
 
