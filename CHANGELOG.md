@@ -1,15 +1,10 @@
 # Changelog
 
-## [0.2.0] - Unreleased
+## [0.2.0] - Townlight Windows 1.11.0.1
 
-### Added
-
-- Offline candidate staff workflow to open an original 311 request about payment options, select an approved immutable city-policy version, save private notes and a draft, and approve one single cited reply with idempotent retries and a durable outbox/trace.
-- No money processing, billing-system write, payment approval, or public release is included.
-
-### Changed
-
-- Current candidate dependency is `townlight-core==1.3.0.dev2`; the health response preserves the existing `civiccore_version` field name for compatibility.
+- The administrator registers the approved immutable city policy version. The clerk opens the original 311 case, saves the draft and private notes, and approves the cited reply. The tracker and email carry the public text. Retry the same request.
+- Utilities works with city policy and an existing 311 case. Billing, account changes, payment processing, arrangement approval, and shutoff or reconnect decisions remain outside this workflow.
+- Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement. See the [Suite release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) for the exact signed installer and evidence.
 
 ## [0.1.1] - 2026-04-28
 

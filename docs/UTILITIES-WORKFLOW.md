@@ -1,9 +1,6 @@
 # Utilities Workflow
 
-Status: 0.2.0 offline candidate, beyond the parked v0.1.1 line. The package
-version is a new candidate version, not a release. It adds no new
-infrastructure and no public workpaper endpoint. Existing old runtime and
-public sample endpoints remain historical foundation only.
+Utilities 0.2.0 ships with [Townlight Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1). The `civicutility` package provides the durable workpaper and retry behavior. Follow the [Suite staff guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for deployment and recovery.
 
 ## Source and API
 
@@ -18,8 +15,7 @@ SQLite tables and does not import civiccore or write 311 storage.
 user; it is never read from request JSON, forms, or a resident-facing API.
 Every public method authorizes it against the named staff roles
 (`utilities-clerk`, `city-staff`, `local-admin`). There is no resident
-workpaper accessor. The suite owns authenticated API/UI acceptance, so
-different-resident public tracker isolation is not proven by this module.
+workpaper accessor. The Windows suite owns authenticated API and UI behavior. The public tracker continues to enforce its existing request capability checks.
 
 ## Policy snapshots and private notes
 
@@ -49,10 +45,6 @@ be an opaque existing 311 tracking reference and is never treated as a personal
 identity or account id. No billing, payment, financial transaction, or account
 state is read or written.
 
-## Evidence limits
+## Evidence and backup
 
-Retry and timeout acceptance against the fake bridge is local evidence only;
-it is not proof that installed 311 notifications were delivered. The suite owns
-authenticated API/UI acceptance, actual 311 delivery, and two-PC/restart/recovery acceptance. When integrated, backup must copy this durable
-SQLite database through the suite's existing backup mechanism; that integration
-is not claimed here.
+Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.

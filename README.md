@@ -1,8 +1,24 @@
-> **Offline candidate 0.2.0 — not a release.** This repository contains an offline candidate beyond the parked v0.1.1 foundation. Staff can open an original 311 request about payment options, select an approved immutable city-policy version, save private notes and a draft, and approve one single cited reply with idempotent retries and a durable trace. Current evidence is local source plus real SQLite API evidence; physical PC, signed installation, and recovery remain pending. The v0.1.1 baseline paragraphs below are historical foundation, not current candidate capability. No website deployment or public release is claimed; use the [released Windows suite, current modules and acceptance limits](https://townlight.github.io/versions.html) for current suite installation.
-
 <a id="civicutility"></a>
 
 # Townlight Utilities
+
+Townlight Utilities 0.2.0 is included in Townlight Windows 1.11.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.
+
+[Signed Windows installer and acceptance](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) · [Versions and modules](https://townlight.github.io/versions.html)
+
+## Windows workflow
+
+The administrator registers the approved immutable city policy version. The clerk opens the original 311 case, saves the draft and private notes, and approves the cited reply. The tracker and email carry the public text. Retry the same request.
+
+Utilities works with city policy and an existing 311 case. Billing, account changes, payment processing, arrangement approval, and shutoff or reconnect decisions remain outside this workflow.
+
+See the [user manual](USER-MANUAL.md) for the full procedure and recovery guidance.
+
+## Verification
+
+Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement.
+
+## Historical standalone foundation
 
 Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation for Townlight: cited utility-policy Q&A, CSR-safe read-only account context, payment-arrangement draft support, service-request intake, optional database-backed account/service workpapers, FastAPI runtime, public sample UI, docs, tests, browser QA, and release gates.
 
@@ -15,9 +31,9 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Current candidate dependency: `townlight-core==1.3.0.dev2`. The `/health` payload keeps the existing `civiccore_version` field name for compatibility.
+Windows component dependency: `townlight-core==1.3.0.dev2`. The `/health` payload keeps the existing `civiccore_version` field name for compatibility.
 
-Townlight Utilities v0.1.1 is pinned to `civiccore==0.3.0`.
+The historical Townlight Utilities v0.1.1 foundation is pinned to `civiccore==0.3.0`.
 
 Optional workpaper persistence is available with `CIVICUTILITY_WORKPAPER_DB_URL`. Set it to a SQLAlchemy database URL to store CSR-safe account snapshots and service-request intake drafts for later review. If unset, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.
 
