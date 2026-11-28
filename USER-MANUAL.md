@@ -2,13 +2,33 @@
 
 # Townlight Utilities User Manual
 
-## Non-Technical Staff
+Townlight Utilities 0.2.0 is included in Townlight Windows 1.11.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.
 
-Townlight Utilities helps utility customer-service representatives prepare clear, cited answers about billing policies, service rules, payment options, conservation guidance, and service-request intake. It can summarize read-only account context in a CSR-safe way, draft payment-arrangement language for staff review, prepare service-request handoffs, and optionally save account/service workpapers for later review.
+[Signed Windows installer and acceptance](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) · [Versions and modules](https://townlight.github.io/versions.html)
 
-Staff remain responsible for every resident-facing answer. Townlight Utilities does not approve payment arrangements, process payments, modify accounts, issue shutoff or reconnect decisions, dispatch crews, or replace the utility billing system.
+## Before you begin
 
-## IT / Technical
+Use an authorized staff account in Townlight Windows. A shared installation uses the Townlight staff host. Check configured module access and the resident portal before a publication or resident delivery.
+
+## Cited policy replies on the original 311 request
+
+1. An administrator registers the approved city policy and immutable version.
+2. As the assigned clerk, open the original 311 request and select the applicable approved policy version.
+3. Write the resident reply and save any private workpaper notes in their own field.
+4. Review the citation and confirm approval. Check the original tracker for the cited reply and the corresponding notification.
+5. If delivery is pending, reopen the original request and retry the same approved reply. The durable retry key preserves one tracker reply and matching notification.
+
+Utilities works with city policy and an existing 311 case. Billing, account changes, payment processing, arrangement approval, and shutoff or reconnect decisions remain outside this workflow.
+
+## Data and recovery
+
+The shared Windows host keeps `utilities.sqlite3` in its authoritative data root. Follow the Suite backup instructions to preserve the full Data and configuration with writers stopped. After recovery, reopen the original IDs and compare the saved revisions and receipts.
+
+## Verification
+
+Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement.
+
+## Historical standalone helper setup
 
 Install with:
 
@@ -17,7 +37,7 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Runtime dependency: `civiccore==0.3.0`.
+The Windows component depends on `townlight-core==1.3.0.dev2`. The historical 0.1.1 foundation used `civiccore==0.3.0`. The `GET /health` response preserves the existing `civiccore_version` field name for compatibility.
 
 Primary endpoints:
 

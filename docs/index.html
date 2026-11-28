@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Townlight Utilities v0.1.1</title>
+  <title>Townlight Utilities · Townlight Windows 1.11.0.1</title>
   <style>
     :root{--ink:#17221f;--muted:#586966;--accent:#0f766e;--line:#b9d7cc;--card:#fffaf1}
     body{margin:0;font-family:Aptos,Segoe UI,sans-serif;background:linear-gradient(135deg,#e5fff6,#fff6df);color:var(--ink)}
@@ -18,23 +18,17 @@
 </head>
 <body>
 <main>
-  <span class="badge">Shipping v0.1.1</span>
-  <h1>Utility customer service, kept safely above the billing system.</h1>
-  <p>Townlight Utilities helps utility CSRs answer cited billing-policy questions, summarize safe read-only account context, draft payment-arrangement language, prepare service-request handoffs, and optionally save account/service workpapers for review.</p>
+  <h1>Townlight Utilities</h1>
+  <p>Townlight Utilities 0.2.0 is included in Townlight Windows 1.11.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.</p>
+  <p><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Signed Windows installer and acceptance</a> · <a href="https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md">Townlight staff integration guide</a> · <a href="https://townlight.github.io/versions.html">Versions and modules</a></p>
   <section class="grid">
-    <article class="card"><h2>For CSRs</h2><p>Draft policy answers, arrangement language, intake notes, and optional workpapers that a human reviews before use.</p></article>
-    <article class="card"><h2>For Residents</h2><p>Clear explanations of policy, payment options, conservation guidance, and service-request next steps.</p></article>
-    <article class="card"><h2>For IT</h2><p>FastAPI runtime pinned to <code>civiccore==0.3.0</code>, deterministic tests, and no live billing-system writes.</p></article>
+    <article class="card"><h2>Staff workflow</h2><p>The administrator registers the approved immutable city policy version. The clerk opens the original 311 case, saves the draft and private notes, and approves the cited reply. The tracker and email carry the public text. Retry the same request.</p></article><article class="card"><h2>Data boundaries</h2><p>Utilities works with city policy and an existing 311 case. Billing, account changes, payment processing, arrangement approval, and shutoff or reconnect decisions remain outside this workflow.</p></article><article class="card"><h2>Installed verification</h2><p>Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement.</p></article>
   </section>
   <section class="card" style="margin-top:24px">
     <h2>Architecture</h2>
     <img src="architecture-civicutility.svg" alt="Townlight Utilities architecture diagram" style="width:100%;height:auto">
   </section>
-  <section class="card" style="margin-top:24px">
-    <h2>Boundaries</h2>
-    <p>Townlight Utilities v0.1.1 does not process payments, approve arrangements, modify accounts, decide shutoffs or reconnects, dispatch crews, call live LLMs, or write back to Townlight 311 or utility billing systems. Optional persistence is only for CSR-safe workpapers.</p>
-  </section>
-  <p>Repository: <a href="https://github.com/townlight/utility">github.com/CivicSuite/civicutility</a></p>
+  <p>Repository and user manual at <a href="https://github.com/townlight/utility">townlight/utility</a>.</p>
 </main>
 </body>
 </html>
