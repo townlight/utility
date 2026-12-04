@@ -3,31 +3,22 @@
 These cases copy ``tests/test_workflow.py`` onto
 ``civicutility.workflow_pg.UtilityWorkflowPgRepository``; that file is not
 modified.  They need a disposable PostgreSQL database whose tables were
-migrated with ``townlight_core.migrations.runner.upgrade_to_head``.  Set
-``TOWNLIGHT_UTILITY_TEST_PG_URL`` to that database, or they skip.
+migrated with ``townlight_core.migrations.runner.upgrade_to_head``; the
+``pg_url`` fixture provides one (``TOWNLIGHT_UTILITY_TEST_PG_URL``, a Docker
+testcontainer, or a skip).
 """
 
 from __future__ import annotations
 
-import os
 import threading
 
 import pytest
 import sqlalchemy as sa
 
+from _pg import pg_url
+
 from civicutility.workflow import UtilityPolicyVersion, UtilityPrincipal
-from civicutility.workflow_pg import (
-    UtilityWorkflowPgRepository,
-    ensure_utility_schema,
-)
-
-PG_URL = os.environ.get("TOWNLIGHT_UTILITY_TEST_PG_URL")
-
-pytestmark = pytest.mark.skipif(
-    not PG_URL,
-    reason="TOWNLIGHT_UTILITY_TEST_PG_URL is not set; PostgreSQL tests need a disposable "
-    "database migrated with upgrade_to_head()",
-)
+from civicutility.workflow_pg import UtilityWorkflowPgRepository
 
 SECRET_NOTES = "PRIVATE resident context: do not publish or send to 311"
 
@@ -45,29 +36,9 @@ _TABLES = (
 )
 
 
-@pytest.fixture(scope="session", autouse=True)
-def _schema():
-    if not PG_URL:
-        return
-    engine = sa.create_engine(PG_URL)
-    try:
-        with engine.connect() as connection:
-            present = connection.execute(
-                sa.text("SELECT to_regclass('townlight_core_source_revisions')")
-            ).scalar()
-        if present is None:
-            from townlight_core.migrations.runner import upgrade_to_head
-
-            os.environ["DATABASE_URL"] = PG_URL
-            upgrade_to_head()
-        ensure_utility_schema(engine)
-    finally:
-        engine.dispose()
-
-
 @pytest.fixture()
-def engine():
-    created = sa.create_engine(PG_URL)
+def engine(pg_url):
+    created = sa.create_engine(pg_url)
     with created.begin() as connection:
         connection.execute(sa.text(f"TRUNCATE {', '.join(_TABLES)}"))
     try:

@@ -4,17 +4,19 @@ Builds a SQLite store with one delivered reply and one pending reply, runs
 ``migrate`` twice, and checks that every policy, request, workpaper, approval
 event and outbox row survives with the same reply id and idempotency key, that
 the delivered receipt is a durable receipt, and that the SQLite file is not
-touched.  Needs ``TOWNLIGHT_UTILITY_TEST_PG_URL``; skips otherwise.
+touched.  The ``pg_url`` fixture supplies the migrated database
+(``TOWNLIGHT_UTILITY_TEST_PG_URL``, a Docker testcontainer, or a skip).
 """
 
 from __future__ import annotations
 
 import hashlib
-import os
 import threading
 
 import pytest
 import sqlalchemy as sa
+
+from _pg import pg_url
 
 from civicutility.migrate_sqlite_to_pg import migrate
 from civicutility.workflow import (
@@ -22,18 +24,7 @@ from civicutility.workflow import (
     UtilityPrincipal,
     UtilityWorkflowRepository,
 )
-from civicutility.workflow_pg import (
-    UtilityWorkflowPgRepository,
-    ensure_utility_schema,
-)
-
-PG_URL = os.environ.get("TOWNLIGHT_UTILITY_TEST_PG_URL")
-
-pytestmark = pytest.mark.skipif(
-    not PG_URL,
-    reason="TOWNLIGHT_UTILITY_TEST_PG_URL is not set; PostgreSQL tests need a disposable "
-    "database migrated with upgrade_to_head()",
-)
+from civicutility.workflow_pg import UtilityWorkflowPgRepository
 
 _TABLES = (
     "townlight_core_handoff_receipts",
@@ -51,29 +42,9 @@ _TABLES = (
 SECRET_NOTES = "PRIVATE resident context: do not publish or send to 311"
 
 
-@pytest.fixture(scope="session", autouse=True)
-def _schema():
-    if not PG_URL:
-        return
-    engine = sa.create_engine(PG_URL)
-    try:
-        with engine.connect() as connection:
-            present = connection.execute(
-                sa.text("SELECT to_regclass('townlight_core_source_revisions')")
-            ).scalar()
-        if present is None:
-            from townlight_core.migrations.runner import upgrade_to_head
-
-            os.environ["DATABASE_URL"] = PG_URL
-            upgrade_to_head()
-        ensure_utility_schema(engine)
-    finally:
-        engine.dispose()
-
-
 @pytest.fixture()
-def engine():
-    created = sa.create_engine(PG_URL)
+def engine(pg_url):
+    created = sa.create_engine(pg_url)
     with created.begin() as connection:
         connection.execute(sa.text(f"TRUNCATE {', '.join(_TABLES)}"))
     try:
