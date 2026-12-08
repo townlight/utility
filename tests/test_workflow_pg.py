@@ -15,7 +15,7 @@ import threading
 import pytest
 import sqlalchemy as sa
 
-from _pg import pg_url
+from _pg import pg_url  # noqa: F401  (pytest fixture, requested by name)
 
 from civicutility.workflow import UtilityPolicyVersion, UtilityPrincipal
 from civicutility.workflow_pg import UtilityWorkflowPgRepository
@@ -37,8 +37,8 @@ _TABLES = (
 
 
 @pytest.fixture()
-def engine(pg_url):
-    created = sa.create_engine(pg_url)
+def engine(request):
+    created = sa.create_engine(request.getfixturevalue("pg_url"))
     with created.begin() as connection:
         connection.execute(sa.text(f"TRUNCATE {', '.join(_TABLES)}"))
     try:
