@@ -3,7 +3,7 @@
 The ``pg_url`` fixture resolves the database in this order:
 
 1. ``TOWNLIGHT_UTILITY_TEST_PG_URL`` when it is set (local throwaway server).
-2. A ``postgres:16`` testcontainer when Docker and ``testcontainers[postgres]``
+2. A ``pgvector/pgvector:pg16`` testcontainer when Docker and ``testcontainers[postgres]``
    are available (CI runners have Docker).
 3. Otherwise the test skips with one clear reason.
 
@@ -20,7 +20,7 @@ import pytest
 import sqlalchemy as sa
 
 ENV_VAR = "TOWNLIGHT_UTILITY_TEST_PG_URL"
-IMAGE = "postgres:16"
+IMAGE = "pgvector/pgvector:pg16"
 
 
 def _skip_reason(detail: str) -> str:
