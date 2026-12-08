@@ -31,7 +31,7 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Windows component dependency: `townlight-core==1.3.0.dev2`. The `/health` payload keeps the existing `civiccore_version` field name for compatibility.
+Windows component dependency: `townlight-core==1.3.0.dev3`. The `/health` payload keeps the existing `civiccore_version` field name for compatibility.
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to `civiccore==0.3.0`.
 

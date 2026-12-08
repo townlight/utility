@@ -40,7 +40,7 @@ Install with:
 python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 
-The Windows component depends on townlight-core==1.3.0.dev2. The historical 0.1.1 foundation used civiccore==0.3.0. The GET /health response preserves the existing civiccore_version field name for compatibility.
+The Windows component depends on townlight-core==1.3.0.dev3. The historical 0.1.1 foundation used civiccore==0.3.0. The GET /health response preserves the existing civiccore_version field name for compatibility.
 
 Primary endpoints:
 
