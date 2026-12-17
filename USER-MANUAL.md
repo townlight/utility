@@ -2,9 +2,11 @@
 
 # Townlight Utilities User Manual
 
-Townlight Utilities 0.2.0 is included in Townlight Windows 1.11.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.
+Townlight Utilities 0.2.0 is included in Townlight Windows 1.12.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.
 
-[Signed Windows installer and acceptance](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) · [Versions and modules](https://townlight.github.io/versions.html)
+[Signed Windows installer and acceptance](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1) · [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) · [Versions and modules](https://townlight.github.io/versions.html)
+
+This module is released as part of the Townlight Windows suite. For the current release, see [Townlight Windows 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1).
 
 ## Before you begin
 
