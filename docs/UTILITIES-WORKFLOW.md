@@ -1,6 +1,6 @@
 # Utilities Workflow
 
-Utilities 0.2.0 ships with [Townlight Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1). The `civicutility` package provides the durable workpaper and retry behavior. Follow the [Suite staff guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for deployment and recovery.
+Utilities 0.2.0 is included in [Townlight for Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). The `civicutility` package provides the durable workpaper and retry behavior. Follow the [Suite staff guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for deployment and recovery.
 
 ## Source and API
 
@@ -47,4 +47,4 @@ state is read or written.
 
 ## Evidence and backup
 
-Installed tests on two physical Windows PCs verified the cited 311 tracker reply, matching test email, and durable retry after a simulated missing acknowledgement. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
+Signed fresh hosted Windows installation of Townlight for Windows 1.13.0.1 passed for the Utilities, Library and Elections workflows, website publication, backup and recovery. Hosted upgrades from 1.10.0.1 and 1.12.0.1 passed (run 50713111776 for 1.12.0.1). An upgrade from 1.11.0.1 was not checked. After the strict runs, uninstall kept every city data file unchanged. Hosted tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
