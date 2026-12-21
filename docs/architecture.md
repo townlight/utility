@@ -9,7 +9,7 @@ Townlight Utilities v0.1.0 is a thin, deterministic FastAPI module over Townligh
 ## Shipped
 
 - Utility policy answer drafts with citations.
-- CSR-safe read-only account context.
+- read-only account context for customer-service staff.
 - Payment-arrangement draft language for staff review.
 - Service-request intake payloads ready for Civic311/public works handoff.
 - Public sample UI and release gates.

@@ -1,6 +1,6 @@
 Townlight Utilities
 
-Townlight Utilities 0.2.0 is included in Townlight for Windows 1.13.0.1. The resident tracker and matching email carry the public reply and citation. Staff working notes stay private.
+Townlight Utilities 0.2.0 is included in Townlight for Windows 1.13.0.1. The resident tracker and matching email carry the public reply and citation. Staff notes stay in the workpaper (a staff working document that is never published).
 
 Signed Windows beta 1.13.0.1
 https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1
@@ -38,7 +38,7 @@ Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh
 
 Historical standalone foundation
 
-Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation for Townlight: cited utility-policy Q&A, CSR-safe read-only account context, payment-arrangement draft support, service-request intake, optional database-backed account and service notes, FastAPI runtime, public sample UI, docs, tests, browser QA, and release gates.
+Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation for Townlight: cited utility-policy Q&A, read-only account context for customer-service staff, payment-arrangement draft support, service-request intake, optional database-backed account and service notes, FastAPI runtime, public sample UI, docs, tests, browser QA, and release gates.
 
 It is not a utility billing system, payment processor, rate engine, shutoff/reconnect workflow, system of record, live LLM runtime, live billing connector, or Townlight 311 write-back integration.
 
@@ -47,11 +47,11 @@ Install:
 python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 
-Windows component dependency: townlight-core==1.3.0.dev4. The /health payload keeps the existing civiccore_version field name for compatibility.
+Windows component dependency: townlight-core==1.3.0.dev4.
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to civiccore==0.3.0.
 
-Optional staff-note persistence is available with CIVICUTILITY_WORKPAPER_DB_URL. Set it to a SQLAlchemy database URL to store CSR-safe account snapshots and service-request intake drafts for later review. If unset, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.
+Optional workpaper persistence is available when IT configures a local workpaper database connection. It stores read-only account snapshots for customer-service staff and service-request intake drafts for later review. If unconfigured, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.
 
 License
 
