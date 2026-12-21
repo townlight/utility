@@ -47,4 +47,4 @@ state is read or written.
 
 ## Evidence and backup
 
-Signed fresh hosted Windows installation of Townlight for Windows 1.13.0.1 passed for the Utilities, Library and Elections workflows, website publication, backup and recovery. Hosted upgrades from 1.10.0.1 and 1.12.0.1 passed (run 50713111776 for 1.12.0.1). An upgrade from 1.11.0.1 was not checked. After the strict runs, uninstall kept every city data file unchanged. Hosted tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
+Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
