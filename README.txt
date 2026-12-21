@@ -42,7 +42,7 @@ Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation
 
 It is not a utility billing system, payment processor, rate engine, shutoff/reconnect workflow, system of record, live LLM runtime, live billing connector, or Townlight 311 write-back integration.
 
-Install:
+Developer setup (not needed for the Windows installer):
 
 python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
