@@ -1,6 +1,6 @@
 Townlight Utilities
 
-Townlight Utilities 0.2.0 is included in Townlight for Windows 1.13.0.1. The resident tracker and matching email carry the public reply and citation. Staff workpaper notes stay private.
+Townlight Utilities 0.2.0 is included in Townlight for Windows 1.13.0.1. The resident tracker and matching email carry the public reply and citation. Staff working notes stay private.
 
 Signed Windows beta 1.13.0.1
 https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1
@@ -30,13 +30,15 @@ Utilities works with city policy and an existing 311 case. Billing, account chan
 
 See the user manual (USER-MANUAL.md) for the full procedure and recovery guidance.
 
-Verification
+## Windows 1.13.0.1 current release
+
+Townlight for Windows 1.13.0.1 is the current signed public beta. See the release notes and acceptance record.
 
 Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
 Historical standalone foundation
 
-Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation for Townlight: cited utility-policy Q&A, CSR-safe read-only account context, payment-arrangement draft support, service-request intake, optional database-backed account/service workpapers, FastAPI runtime, public sample UI, docs, tests, browser QA, and release gates.
+Townlight Utilities v0.1.1 ships the utility customer-service copilot foundation for Townlight: cited utility-policy Q&A, CSR-safe read-only account context, payment-arrangement draft support, service-request intake, optional database-backed account and service notes, FastAPI runtime, public sample UI, docs, tests, browser QA, and release gates.
 
 It is not a utility billing system, payment processor, rate engine, shutoff/reconnect workflow, system of record, live LLM runtime, live billing connector, or Townlight 311 write-back integration.
 
@@ -49,7 +51,7 @@ Windows component dependency: townlight-core==1.3.0.dev4. The /health payload ke
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to civiccore==0.3.0.
 
-Optional workpaper persistence is available with CIVICUTILITY_WORKPAPER_DB_URL. Set it to a SQLAlchemy database URL to store CSR-safe account snapshots and service-request intake drafts for later review. If unset, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.
+Optional staff-note persistence is available with CIVICUTILITY_WORKPAPER_DB_URL. Set it to a SQLAlchemy database URL to store CSR-safe account snapshots and service-request intake drafts for later review. If unset, POST endpoints remain stateless and retrieval endpoints return an actionable setup message.
 
 License
 
