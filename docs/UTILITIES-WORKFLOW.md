@@ -1,6 +1,6 @@
 # Utilities Workflow
 
-Utilities 0.2.0 is included in [Townlight for Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). The `civicutility` package provides the durable workpaper and retry behavior. Follow the [Suite staff guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for deployment and recovery.
+Utilities 0.2.0 is included in [Townlight for Windows 1.13.0.2](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2). The `civicutility` package provides the durable workpaper and retry behavior. Follow the [Suite staff guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for deployment and recovery.
 
 ## Source and API
 
@@ -47,4 +47,4 @@ state is read or written.
 
 ## Evidence and backup
 
-Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
+Townlight for Windows 1.13.0.2 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
