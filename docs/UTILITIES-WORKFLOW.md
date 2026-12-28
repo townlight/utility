@@ -47,4 +47,4 @@ state is read or written.
 
 ## Evidence and backup
 
-Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh installation and upgrade from 1.13.0.2 passed in strict mode, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
+Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh installation and an upgrade from 1.13.0.2 passed in strict mode, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. The Suite owns installed delivery and recovery evidence. Back up the authoritative host Data and configuration with writers stopped, then validate the original case and receipt after restore.
