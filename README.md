@@ -2,6 +2,8 @@
 
 # Townlight Utilities
 
+Townlight Utilities, in the Townlight for Windows public beta, helps town staff send cited payment-assistance replies on the original 311 case. [A Fork Commons project](https://forkcommons.org/townlight.html#shipping-now).
+
 Townlight Utilities 0.2.0 is included in Townlight for Windows 1.13.0.3. The resident tracker and matching email carry the public reply and citation. Staff notes stay in the workpaper (a staff working document that is never published).
 
 [Signed Windows beta 1.13.0.3](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md) · [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) · [Versions and modules](https://townlight.github.io/versions.html)
