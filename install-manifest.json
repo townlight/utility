@@ -4,7 +4,7 @@
   "summary": "Utility customer-service policy Q&A, account context, payment-arrangement drafts, and service-request intake support for Townlight.",
   "version": "1.13.0.3",
   "license": "Apache-2.0",
-  "homepage": "https://townlight.github.io/products/utilities/",
+  "homepage": "https://townlight.org/products/utility/",
   "repository": "https://github.com/townlight/utility",
   "agent_readiness_level": 1,
   "unreleased_main_level": 3,

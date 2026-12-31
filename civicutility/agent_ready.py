@@ -56,7 +56,7 @@ _DISCOVERY_EXACT_PATHS = frozenset(
         "/api/v1/public/openapi.json",
     }
 )
-_SELF_HANDLED_PATHS = frozenset({"/robots.txt", "/health", "/healthz"})
+_SELF_HANDLED_PATHS = frozenset({"/robots.txt", "/health"})
 _RATE_LIMITED_DISCOVERY_PATHS = frozenset({"/llms.txt", "/api/v1/public/openapi.json"})
 _ALLOWED_EXACT = tuple(dict.fromkeys([*DEFAULT_OPENAPI_EXACT, *PUBLIC_ROUTES]))
 _ALLOWED_PREFIXES = tuple(dict.fromkeys(DEFAULT_PUBLIC_PREFIXES))
@@ -234,6 +234,8 @@ def _request_app_paths(request: Request) -> tuple[str, str]:
     if is_public_agent_read_path(route_path):
         return route_path, route_path
     raw_path = route_path.removesuffix("\n")
+    # Spare normalization guard: get_route_path already strips root_path and
+    # leading slashes, but keep this defensive for odd ASGI root_path values.
     app_path = "/" + raw_path.lstrip("/")
     return raw_path, app_path
 
@@ -266,6 +268,8 @@ def mount_utility_agent_ready(app: FastAPI) -> AgentAccessStore:
         raw_path, app_path = _request_app_paths(request)
         if not is_public_agent_read_path(app_path) or app_path in _SELF_HANDLED_PATHS:
             return await call_next(request)
+        # Spare guard: is_public_agent_read_path above already restricts this
+        # branch to public reads, and matches_public_path re-checks the exact set.
         enforce_policy = app_path in _RATE_LIMITED_DISCOVERY_PATHS or matches_public_path(
             raw_path,
             allowed_exact=_ALLOWED_EXACT,
@@ -339,8 +343,9 @@ def mount_utility_agent_ready(app: FastAPI) -> AgentAccessStore:
         },
         enforce_public_policy=False,
         public_rate_limit=False,
+        # Spare guard: _EXCLUDED_PREFIXES is also in _DENIED_PREFIXES above.
         openapi_denied_prefixes=_EXCLUDED_PREFIXES,
-        docs_url="https://townlight.github.io/manuals/utility.html",
+        docs_url="https://townlight.org/manuals/utility.html",
         repository_url="https://github.com/townlight/utility",
     )
     _wrap_llms_route(app)

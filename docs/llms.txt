@@ -32,5 +32,5 @@ Standard: ForkCommons Agent-Ready Standard v1.0
 
 ## References
 - Repository: https://github.com/townlight/utility
-- Documentation: https://townlight.github.io/manuals/utility.html
+- Documentation: https://townlight.org/manuals/utility.html
 - Agent API guide: https://github.com/townlight/utility/blob/main/docs/AGENT-API.md
