@@ -163,7 +163,8 @@ def test_discovery_endpoints_and_public_openapi() -> None:
         "`/docs/oauth2-redirect`) are blocked for agent Bearer tokens." in llms.text
     )
     assert "agent tokens are blocked on all four" in llms.text
-    assert "These four routes have no login check, with or without a database" in llms.text
+    assert "All four require the `X-CivicUtility-Staff-Key` staff key" in llms.text
+    assert "no login check" not in llms.text
     assert "CIVICUTILITY_STAFF_API_KEY" in llms.text
     for denied in (
         "/api/v1/civicutility/account-context",
@@ -215,10 +216,11 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "Policy changes and token administration" in static_llms
     assert "## Operator Control Surface Status" in static_llms
     assert "civiccore_version" in static_api
-    assert "1.3.0.dev5" in static_api
+    assert "1.3.0.dev6" in static_api
     assert "CIVICUTILITY_STAFF_API_KEY" in static_api
     assert "civicutility.json" in static_api
-    assert "These four routes have no login check, with or without a database" in static_api
+    assert "require the `X-CivicUtility-Staff-Key` staff key" in static_api
+    assert "no login check" not in static_api
 
     manifest = json.loads((REPO_ROOT / "install-manifest.json").read_text(encoding="utf-8"))
     assert manifest["product"] == "Townlight Utilities"
@@ -276,17 +278,31 @@ def test_public_agents_off_switch_and_persisted_routes_still_work() -> None:
     assert public_client.get("/health").status_code == 200
     assert public_client.get("/robots.txt").status_code == 200
 
-    # Persisted workpaper routes remain reachable when public agents are off.
-    account = public_client.post("/api/v1/civicutility/account-context", json=ACCOUNT_PAYLOAD)
+    # Persisted workpaper routes remain reachable for authenticated staff when public agents are off.
+    account = public_client.post(
+        "/api/v1/civicutility/account-context", headers=STAFF_HEADERS, json=ACCOUNT_PAYLOAD
+    )
     assert account.status_code == 200, account.text
     assert account.json()["snapshot_id"] is None
     assert account.json()["read_only"] is True
-    assert public_client.get("/api/v1/civicutility/account-context/example").status_code == 503
-    service = public_client.post("/api/v1/civicutility/service-request-intake", json=SERVICE_PAYLOAD)
+    assert (
+        public_client.get(
+            "/api/v1/civicutility/account-context/example", headers=STAFF_HEADERS
+        ).status_code
+        == 503
+    )
+    service = public_client.post(
+        "/api/v1/civicutility/service-request-intake", headers=STAFF_HEADERS, json=SERVICE_PAYLOAD
+    )
     assert service.status_code == 200, service.text
     assert service.json()["intake_id"] is None
     assert service.json()["civic311_handoff_recommended"] is True
-    assert public_client.get("/api/v1/civicutility/service-request-intake/example").status_code == 503
+    assert (
+        public_client.get(
+            "/api/v1/civicutility/service-request-intake/example", headers=STAFF_HEADERS
+        ).status_code
+        == 503
+    )
 
 
 def test_public_rate_limit_and_health_exemption() -> None:
@@ -324,10 +340,14 @@ def test_public_rate_limit_and_health_exemption() -> None:
         assert int(limited_post.headers["retry-after"]) >= 1
         assert limited_post.json()["error"]["code"] == "public_rate_limited"
 
-    # Persisted workpaper routes are not subject to the public bucket.
-    account = client.post("/api/v1/civicutility/account-context", json=ACCOUNT_PAYLOAD)
+    # Persisted workpaper routes are not subject to the public bucket and require the staff key.
+    account = client.post(
+        "/api/v1/civicutility/account-context", headers=STAFF_HEADERS, json=ACCOUNT_PAYLOAD
+    )
     assert account.status_code == 200
-    service = client.post("/api/v1/civicutility/service-request-intake", json=SERVICE_PAYLOAD)
+    service = client.post(
+        "/api/v1/civicutility/service-request-intake", headers=STAFF_HEADERS, json=SERVICE_PAYLOAD
+    )
     assert service.status_code == 200
 
     # A different client address gets its own bucket.
@@ -985,3 +1005,30 @@ def test_agent_token_newline_paths_do_not_get_human_only_403() -> None:
         blocked = agent_client.get(path, headers=agent_headers)
         assert blocked.status_code == 403, (path, blocked.status_code, blocked.text)
         assert blocked.json()["detail"] == "This operation requires a human operator session."
+
+def test_persisted_routes_require_staff_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    client = _client("198.51.100.38")
+    for method, path, payload in EXCLUDED_ROUTES:
+        anonymous = client.request(method, path, json=payload)
+        assert anonymous.status_code == 403, (path, anonymous.text)
+        assert anonymous.json()["detail"]["message"] == "Staff role required."
+        wrong_key = client.request(
+            method,
+            path,
+            headers={
+                "X-CivicUtility-Staff-Key": "not-the-key",
+                "X-CivicUtility-Role": "staff",
+            },
+            json=payload,
+        )
+        assert wrong_key.status_code == 403, (path, wrong_key.text)
+        assert wrong_key.json()["detail"]["message"] == "Staff API key is missing or invalid."
+        staff = client.request(method, path, headers=STAFF_HEADERS, json=payload)
+        expected = 503 if method == "GET" else 200
+        assert staff.status_code == expected, (path, staff.text)
+
+    monkeypatch.delenv("CIVICUTILITY_STAFF_API_KEY", raising=False)
+    for method, path, payload in EXCLUDED_ROUTES:
+        unconfigured = client.request(method, path, headers=STAFF_HEADERS, json=payload)
+        assert unconfigured.status_code == 503, (path, unconfigured.text)
+        assert "Staff API key auth is not configured." in unconfigured.text

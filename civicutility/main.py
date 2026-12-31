@@ -2,14 +2,14 @@
 
 import os
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from townlight_core import __version__ as CIVICCORE_VERSION
 
 from civicutility import __version__
 from civicutility.account import summarize_account_context
-from civicutility.agent_ready import mount_utility_agent_ready
+from civicutility.agent_ready import mount_utility_agent_ready, require_agent_operator
 from civicutility.arrangements import draft_payment_arrangement
 from civicutility.persistence import (
     StoredAccountContext,
@@ -82,7 +82,7 @@ def root() -> dict[str, str]:
             "payments, shutoff/reconnect decisions, live billing connectors, live LLM calls, "
             "and Townlight 311 write-back are not implemented yet."
         ),
-        "next_step": "Post-v0.1.1 roadmap: billing-system read adapters and Townlight 311 handoff integration",
+        "next_step": "Roadmap: billing-system read adapters and Townlight 311 handoff integration",
     }
 
 
@@ -107,7 +107,10 @@ def policy_answer(request: UtilityQuestionRequest) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicutility/account-context")
-def account_context(request: AccountContextRequest) -> dict[str, object]:
+def account_context(
+    request: AccountContextRequest,
+    _staff_principal: str = Depends(require_agent_operator),
+) -> dict[str, object]:
     if _workpaper_database_url() is not None:
         return _stored_account_response(
             _get_workpaper_repository().create_account_context(**request.model_dump())
@@ -118,7 +121,10 @@ def account_context(request: AccountContextRequest) -> dict[str, object]:
 
 
 @app.get("/api/v1/civicutility/account-context/{snapshot_id}")
-def get_account_context(snapshot_id: str) -> dict[str, object]:
+def get_account_context(
+    snapshot_id: str,
+    _staff_principal: str = Depends(require_agent_operator),
+) -> dict[str, object]:
     if _workpaper_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -145,7 +151,10 @@ def payment_arrangement(request: ArrangementRequest) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicutility/service-request-intake")
-def service_request(request: ServiceRequestIntake) -> dict[str, object]:
+def service_request(
+    request: ServiceRequestIntake,
+    _staff_principal: str = Depends(require_agent_operator),
+) -> dict[str, object]:
     if _workpaper_database_url() is not None:
         return _stored_service_request_response(
             _get_workpaper_repository().create_service_request(**request.model_dump())
@@ -156,7 +165,10 @@ def service_request(request: ServiceRequestIntake) -> dict[str, object]:
 
 
 @app.get("/api/v1/civicutility/service-request-intake/{intake_id}")
-def get_service_request(intake_id: str) -> dict[str, object]:
+def get_service_request(
+    intake_id: str,
+    _staff_principal: str = Depends(require_agent_operator),
+) -> dict[str, object]:
     if _workpaper_database_url() is None:
         raise HTTPException(
             status_code=503,

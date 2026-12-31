@@ -37,7 +37,7 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Unreleased `main` depends on `townlight-core==1.3.0.dev5`; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
+Unreleased `main` depends on `townlight-core==1.3.0.dev6`; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to `civiccore==0.3.0`.
 
@@ -52,7 +52,7 @@ Townlight Utilities implements the [ForkCommons Agent-Ready Standard v1.0](https
 - Agents and crawlers can read a machine-readable map of the public surface (`/robots.txt`, `/llms.txt`, and `/api/v1/public/openapi.json`) when public agent access is on (the default).
 - Public discovery and the two stateless public compute routes (`policy-answer` and `payment-arrangement-draft`) share one per-client rate limit and one operator OFF switch. Turning public agent access off returns `403 public_agents_disabled` on those shared public routes for human visitors too; `/health` and `/robots.txt` remain available.
 - Delegated agents are off by default. An operator enables them and mints scoped Bearer tokens through the operator API; every authenticated MCP call except `ping` (which is only counted) is recorded in the bounded audit log and revocation takes effect immediately.
-- The persisted workpaper routes (`account-context` and `service-request-intake`), the Agent Access controls, and API docs are blocked for agent tokens. The four persisted workpaper routes have no login check, with or without a database; only agent tokens are blocked, so restrict them at the gateway.
+- The persisted workpaper routes (`account-context` and `service-request-intake`), the Agent Access controls, and API docs are blocked for agent tokens. All four persisted workpaper routes require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff` (503 when the staff key is not configured; 403 when the role or key is missing or invalid).
 
 ### Technical surface (unreleased `main`)
 
@@ -67,7 +67,7 @@ Townlight Utilities implements the [ForkCommons Agent-Ready Standard v1.0](https
 
 - Policy environment variables use the `CIVICUTILITY_` prefix (`CIVICUTILITY_PUBLIC_AGENTS_ENABLED`, `CIVICUTILITY_AI_TRAINING_ALLOWED`, `CIVICUTILITY_DELEGATED_AGENTS_ENABLED`, and the rate-limit environment variable documented in `docs/AGENT-API.md`). Invalid on/off values fail closed. An invalid rate limit uses 60.
 - The Agent Access sidecar resolves to `CIVICUTILITY_AGENT_ACCESS_PATH`, `TOWNLIGHT_PROFILE_ROOT/agent-access/civicutility.json`, a per-process temporary file when `CIVICUTILITY_TESTING=1`, `%LOCALAPPDATA%\CivicSuite\agent-access\civicutility.json` on Windows, or `~/.local/state/townlight/agent-access/civicutility.json` on Linux/macOS.
-- Persisted workpaper routes (`POST /api/v1/civicutility/account-context`, `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake`, `GET /api/v1/civicutility/service-request-intake/{intake_id}`) persist when `CIVICUTILITY_WORKPAPER_DB_URL` is configured; without persistence the POST routes are stateless (`snapshot_id: null` / `intake_id: null`) and the GET routes return `503`.
+- Persisted workpaper routes (`POST /api/v1/civicutility/account-context`, `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake`, `GET /api/v1/civicutility/service-request-intake/{intake_id}`) require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff` (503 when not configured; 403 when missing or invalid) and persist when `CIVICUTILITY_WORKPAPER_DB_URL` is configured; without persistence the POST routes are stateless (`snapshot_id: null` / `intake_id: null`) and the GET routes return `503`.
 - Full API details are in [docs/AGENT-API.md](docs/AGENT-API.md).
 
 ### Architecture
@@ -81,8 +81,8 @@ flowchart LR
     Client --> MCP[Delegated MCP: POST /api/v1/agent/mcp]
     Discovery --> Policy[Public policy gate and shared rate limiter]
     Public --> Policy
-    Policy --> Core[Townlight Core 1.3.0.dev5 agent_ready runtime]
-    Workpaper --> HumanGate[Human-only gate: blocks delegated agent tokens]
+    Policy --> Core[Townlight Core 1.3.0.dev6 agent_ready runtime]
+    Workpaper --> HumanGate[Human-only gate: blocks delegated agent tokens; staff key required]
     Operator --> StaffKey[Staff-key operator auth]
     MCP --> Store[AgentAccessStore sidecar: civicutility.json]
 ```

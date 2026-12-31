@@ -10,7 +10,8 @@
 
 ### Changed
 
-- Pinned `townlight-core==1.3.0.dev5` (unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4) and raised the FastAPI lower bound to `0.135.0`.
+- Closed pre-existing repository debt: the four persisted workpaper routes (`POST`/`GET` `/api/v1/civicutility/account-context` and `POST`/`GET` `/api/v1/civicutility/service-request-intake`) now require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff` (503 when unconfigured; 403 when missing or invalid); refreshed the roadmap wording in the root response and the repository label in the public landing page.
+- Pinned `townlight-core==1.3.0.dev6` (unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4) and raised the FastAPI lower bound to `0.135.0`.
 - Updated README, user manual, architecture notes, landing page, and CI with the Agent-Ready section and a SHA-pinned manifest verification job.
 
 ## [0.2.0] - Townlight Windows 1.11.0.1

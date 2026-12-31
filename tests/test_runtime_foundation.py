@@ -20,7 +20,7 @@ def test_health_reports_civiccore_pin():
         "status": "ok",
         "service": "civicutility",
         "version": "0.2.0",
-        "civiccore_version": "1.3.0.dev5",
+        "civiccore_version": "1.3.0.dev6",
     }
 
 
@@ -28,10 +28,15 @@ def test_public_ui_contains_version_boundaries_and_dependency():
     text = client.get("/civicutility").text
     assert "Townlight Utilities v0.2.0" in text
     assert "No utility billing" in text
-    assert "townlight-core==1.3.0.dev5" in text
+    assert "townlight-core==1.3.0.dev6" in text
 
 
-def test_api_endpoints_return_deterministic_payloads():
+def test_api_endpoints_return_deterministic_payloads(monkeypatch):
+    monkeypatch.setenv("CIVICUTILITY_STAFF_API_KEY", "test-only-key")
+    staff_headers = {
+        "X-CivicUtility-Staff-Key": "test-only-key",
+        "X-CivicUtility-Role": "staff",
+    }
     assert (
         client.post(
             "/api/v1/civicutility/policy-answer", json={"question": "payment options"}
@@ -41,6 +46,7 @@ def test_api_endpoints_return_deterministic_payloads():
     assert (
         client.post(
             "/api/v1/civicutility/account-context",
+            headers=staff_headers,
             json={
                 "account_id": "A-100",
                 "customer_name": "Jordan Resident",
@@ -61,6 +67,7 @@ def test_api_endpoints_return_deterministic_payloads():
     assert (
         client.post(
             "/api/v1/civicutility/service-request-intake",
+            headers=staff_headers,
             json={
                 "account_id": "A-100",
                 "issue_type": "water leak",

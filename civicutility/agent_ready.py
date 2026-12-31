@@ -80,7 +80,9 @@ _LLMS_STATUS_SECTION = (
     "`GET /api/v1/civicutility/account-context/{snapshot_id}`, "
     "`POST /api/v1/civicutility/service-request-intake` [persists a service-request intake when "
     "`CIVICUTILITY_WORKPAPER_DB_URL` is configured], "
-    "`GET /api/v1/civicutility/service-request-intake/{intake_id}`) keep working.\n"
+    "`GET /api/v1/civicutility/service-request-intake/{intake_id}`) keep working for "
+    "authenticated staff presenting the configured staff key (503 when the staff key is "
+    "not configured).\n"
     "- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, "
     "`/api/v1/public/openapi.json`) and the public routes (`/`, `/civicutility`, and the public "
     "utility compute POST routes).\n"
@@ -187,7 +189,7 @@ def _make_llms_wrapper(original: Any) -> Any:
         text = text.replace(
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
-            "- Persisted utility workpaper routes (`POST /api/v1/civicutility/account-context`, `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake`, `GET /api/v1/civicutility/service-request-intake/{intake_id}`): agent tokens are blocked on all four. These four routes have no login check, with or without a database; only agent tokens are blocked, so restrict them at the gateway. When `CIVICUTILITY_WORKPAPER_DB_URL` is configured, the POST routes persist account snapshots and service-request intakes; without persistence the POST routes are stateless (`snapshot_id: null` / `intake_id: null`) and the GET routes return `503`.\n"
+            "- Persisted utility workpaper routes (`POST /api/v1/civicutility/account-context`, `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake`, `GET /api/v1/civicutility/service-request-intake/{intake_id}`): agent tokens are blocked on all four. All four require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff` (503 when the staff key is not configured; 403 when the role or key is missing or invalid). When `CIVICUTILITY_WORKPAPER_DB_URL` is configured, the POST routes persist account snapshots and service-request intakes; without persistence the POST routes are stateless (`snapshot_id: null` / `intake_id: null`) and the GET routes return `503`.\n"
             "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )
         for route in _PUBLIC_POST_ROUTES:
