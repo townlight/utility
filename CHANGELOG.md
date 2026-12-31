@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- ForkCommons Agent-Ready Standard v1.0 runtime wiring (`civicutility/agent_ready.py`): `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and shared public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `utility_health`), persisted audit log, and human-only gates on the persisted workpaper routes, Agent Access controls, and API docs.
+- `install-manifest.json` (Level 1 shipped / unreleased `main` Level 3), `docs/AGENT-API.md`, and `docs/llms.txt`.
+- Regression tests (`tests/test_agent_ready.py`) covering discovery, OFF switch, rate limits, MCP lifecycle/audit/revocation, human-only gates, persistence isolation, operator auth, and path-normalization hardening (`%0A`, trailing-slash `root_path`, and odd `root_path` values).
+
+### Changed
+
+- Pinned `townlight-core==1.3.0.dev5` (unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4) and raised the FastAPI lower bound to `0.135.0`.
+- Updated README, user manual, architecture notes, landing page, and CI with the Agent-Ready section and a SHA-pinned manifest verification job.
+
 ## [0.2.0] - Townlight Windows 1.11.0.1
 
 License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.

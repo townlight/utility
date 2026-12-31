@@ -14,3 +14,9 @@ Check every test twice before you run it, dispatch it, or build on it. Every tim
 - Only then run it. In your report, say what each check covered.
 - Why: bad tests cost Scott time, usage, effort and money (Dec 10 2026: two rounds of hour-long CI exit runs failed only because of test mistakes a careful trace would have caught).
 - Put this rule in every brief, handoff and prompt that you give to another agent.
+
+## Agent-Ready Standard v1.0
+
+- `civicutility/agent_ready.py` mounts the ForkCommons Agent-Ready Standard v1.0 runtime from `townlight_core.agent_ready`; keep public routes, excluded workpaper routes, and `PUBLIC_ROUTES` in sync with `docs/AGENT-API.md` and `docs/llms.txt`.
+- The persisted workpaper routes (`account-context`, `service-request-intake`) have no login check with or without a database; only delegated agent tokens are blocked. Restrict them at the gateway.
+- Verify with `pytest -q`, `ruff check .`, `scripts/check-civiccore-placeholder-imports.py`, `scripts/verify-docs.sh`, `scripts/verify-release.sh`, and `agent_check.py verify-manifest install-manifest.json`.
