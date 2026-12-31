@@ -28,6 +28,10 @@
     <h2>Architecture</h2>
     <img src="architecture-civicutility.svg" alt="Townlight Utilities architecture diagram" style="width:100%;height:auto">
   </section>
+  <section class="card" style="margin-top:24px">
+    <h2>Agent-Ready Standard v1.0</h2>
+    <p>Townlight Utilities implements the <a href="https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md">ForkCommons Agent-Ready Standard v1.0</a> on unreleased <code>main</code> (Level 3); the Windows 1.13.0.3 MSI is Level 1. Unreleased <code>main</code> publishes <code>/robots.txt</code>, <code>/llms.txt</code>, and a read-only public OpenAPI description at <code>/api/v1/public/openapi.json</code>, with operator-managed public-agent policy, a shared public rate limit, scoped delegated Bearer tokens, and the <code>POST /api/v1/agent/mcp</code> endpoint (tool <code>utility_health</code>). The persisted workpaper routes (<code>POST /api/v1/civicutility/account-context</code>, <code>GET /api/v1/civicutility/account-context/{snapshot_id}</code>, <code>POST /api/v1/civicutility/service-request-intake</code>, <code>GET /api/v1/civicutility/service-request-intake/{intake_id}</code>) are blocked for agent tokens; these four routes have no login check, with or without a database, so restrict them at the gateway. See <a href="https://github.com/townlight/utility/blob/main/docs/AGENT-API.md">docs/AGENT-API.md</a> for the full guide.</p>
+  </section>
   <p>Repository and user manual at <a href="https://github.com/townlight/utility">townlight/utility</a>.</p>
 </main>
 </body>

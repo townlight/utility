@@ -1,0 +1,36 @@
+# Townlight Utilities
+
+> Utility customer-service policy Q&A, account context, payment-arrangement drafts, and service-request intake support for Townlight.
+
+Version: 0.2.0
+Standard: ForkCommons Agent-Ready Standard v1.0
+- Public agent read access (ai-input): on
+- AI model training crawlers (ai-train): off
+
+## Public Read-Only & Discovery
+- OpenAPI (public routes only): `/api/v1/public/openapi.json`
+- Crawler policy: `/robots.txt`
+- `/health`
+- `/`
+- `/civicutility`
+- POST `/api/v1/civicutility/policy-answer`
+- POST `/api/v1/civicutility/payment-arrangement-draft`
+
+## Delegated Agent Access (Operator-Controlled, Default Off)
+- MCP JSON-RPC endpoint: `POST /api/v1/agent/mcp` (requires scoped `Authorization: Bearer tl_agent_...` token and operator opt-in; operator controls are API-only on unreleased `main`, dedicated UI/CLI pending).
+- Operator controls (human operator session only; API-only on unreleased `main`, dedicated UI/CLI pending; requires the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff`): `/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`.
+
+## Human-Only Gates
+- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.
+- Persisted utility workpaper routes (`POST /api/v1/civicutility/account-context`, `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake`, `GET /api/v1/civicutility/service-request-intake/{intake_id}`): agent tokens are blocked on all four. These four routes have no login check, with or without a database; only agent tokens are blocked, so restrict them at the gateway. When `CIVICUTILITY_WORKPAPER_DB_URL` is configured, the POST routes persist account snapshots and service-request intakes; without persistence the POST routes are stateless (`snapshot_id: null` / `intake_id: null`) and the GET routes return `503`.
+- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.
+
+## Operator Control Surface Status
+- Agent Access policy, token, and audit controls are API-only on unreleased `main`; a dedicated Agent Access UI panel or CLI is pending. They require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff`.
+- Turning public agent access off also returns 403 `public_agents_disabled` on the shared public routes (`/`, `/civicutility`, and the public utility compute POST routes `/api/v1/civicutility/policy-answer`, `/api/v1/civicutility/payment-arrangement-draft`) for human visitors until it is turned back on; `/health` and `/robots.txt` remain available, and the persisted workpaper routes (`POST /api/v1/civicutility/account-context` [persists an account snapshot when `CIVICUTILITY_WORKPAPER_DB_URL` is configured], `GET /api/v1/civicutility/account-context/{snapshot_id}`, `POST /api/v1/civicutility/service-request-intake` [persists a service-request intake when `CIVICUTILITY_WORKPAPER_DB_URL` is configured], `GET /api/v1/civicutility/service-request-intake/{intake_id}`) keep working.
+- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, `/api/v1/public/openapi.json`) and the public routes (`/`, `/civicutility`, and the public utility compute POST routes).
+
+## References
+- Repository: https://github.com/townlight/utility
+- Documentation: https://townlight.org/manuals/utility.html
+- Agent API guide: https://github.com/townlight/utility/blob/main/docs/AGENT-API.md

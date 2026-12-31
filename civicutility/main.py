@@ -9,6 +9,7 @@ from townlight_core import __version__ as CIVICCORE_VERSION
 
 from civicutility import __version__
 from civicutility.account import summarize_account_context
+from civicutility.agent_ready import mount_utility_agent_ready
 from civicutility.arrangements import draft_payment_arrangement
 from civicutility.persistence import (
     StoredAccountContext,
@@ -205,3 +206,6 @@ def _stored_account_response(stored: StoredAccountContext) -> dict[str, object]:
 
 def _stored_service_request_response(stored: StoredServiceRequest) -> dict[str, object]:
     return {**stored.__dict__, "created_at": stored.created_at.isoformat()}
+
+
+mount_utility_agent_ready(app)
