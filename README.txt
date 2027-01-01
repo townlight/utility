@@ -47,7 +47,7 @@ Developer setup (not needed for the Windows installer):
 python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 
-Unreleased main depends on townlight-core==1.3.0.dev6; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
+Unreleased main depends on townlight-core==1.3.0.dev7; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to civiccore==0.3.0.
 
@@ -84,7 +84,7 @@ Architecture (plain text)
 Browser, human visitor, or agent
   -> Discovery (robots.txt, llms.txt, public OpenAPI) and public routes (/, /civicutility, policy-answer, payment-arrangement-draft)
   -> Public policy gate and shared rate limiter
-  -> Townlight Core 1.3.0.dev6 agent_ready runtime
+  -> Townlight Core 1.3.0.dev7 agent_ready runtime
 Persisted workpaper routes (account-context, service-request-intake)
   -> Human-only gate (blocks delegated agent tokens) and staff-key auth
 Operator controls (/api/v1/agent/policy, tokens, audit)

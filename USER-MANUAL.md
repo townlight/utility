@@ -34,7 +34,7 @@ Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh
 
 ## Historical standalone helper setup
 
-The Windows 1.13.0.3 installation is the path for city staff. These notes describe the historical v0.1.1 foundation. The Windows 1.13.0.3 component depends on Townlight Core 1.3.0.dev4; unreleased `main` pins Townlight Core 1.3.0.dev6. The historical 0.1.1 foundation used civiccore 0.3.0.
+The Windows 1.13.0.3 installation is the path for city staff. These notes describe the historical v0.1.1 foundation. The Windows 1.13.0.3 component depends on Townlight Core 1.3.0.dev4; unreleased `main` pins Townlight Core 1.3.0.dev7. The historical 0.1.1 foundation used civiccore 0.3.0.
 
 Optional workpaper persistence is controlled by an IT host configuration setting. Use it only for read-only account snapshots for customer-service staff and service-request intake drafts. Townlight Utilities still does not write to billing systems, process payments, approve arrangements, dispatch crews, or write back to Townlight 311.
 
@@ -82,7 +82,7 @@ flowchart LR
     Client --> MCP[Delegated MCP: POST /api/v1/agent/mcp]
     Discovery --> Policy[Public policy gate and shared rate limiter]
     Public --> Policy
-    Policy --> Core[Townlight Core 1.3.0.dev6 agent_ready runtime]
+    Policy --> Core[Townlight Core 1.3.0.dev7 agent_ready runtime]
     Workpaper --> HumanGate[Human-only gate: blocks delegated agent tokens; staff key required]
     Operator --> StaffKey[Staff-key operator auth]
     MCP --> Store[AgentAccessStore sidecar: civicutility.json]

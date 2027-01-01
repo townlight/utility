@@ -2,9 +2,10 @@
 
 import os
 
-from fastapi import Depends, FastAPI, HTTPException, Response
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from townlight_core import __version__ as CIVICCORE_VERSION
 
 from civicutility import __version__
@@ -190,7 +191,24 @@ def get_service_request(
 
 
 def _workpaper_database_url() -> str | None:
-    return os.environ.get("CIVICUTILITY_WORKPAPER_DB_URL")
+    raw = os.environ.get("CIVICUTILITY_WORKPAPER_DB_URL")
+    return raw.strip() or None if raw is not None else None
+
+
+@app.exception_handler(IntegrityError)
+async def _handle_integrity_error(_request: Request, _exc: IntegrityError) -> JSONResponse:
+    return JSONResponse(
+        status_code=409,
+        content={"detail": {"message": "Concurrent or conflicting utility workpaper write.", "fix": "Retry the request."}},
+    )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def _handle_sqlalchemy_error(_request: Request, _exc: SQLAlchemyError) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content={"detail": {"message": "Utility workpaper persistence is temporarily unavailable.", "fix": "Check database health and retry."}},
+    )
 
 
 def _get_workpaper_repository() -> UtilityWorkpaperRepository:
