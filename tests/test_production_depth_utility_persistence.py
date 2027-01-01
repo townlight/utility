@@ -9,6 +9,10 @@ from civicutility.persistence import UtilityWorkpaperRepository
 
 
 client = TestClient(app)
+STAFF_HEADERS = {
+    "X-CivicUtility-Staff-Key": "test-only-key",
+    "X-CivicUtility-Role": "staff",
+}
 ACCOUNT = {
     "account_id": "A-100",
     "customer_name": "Jordan Resident",
@@ -39,18 +43,25 @@ def test_repository_persists_account_context_and_service_request(tmp_path: Path)
 
 
 def test_utility_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("CIVICUTILITY_STAFF_API_KEY", "test-only-key")
     db_path = tmp_path / "civicutility-api.db"
     monkeypatch.setenv(
         "CIVICUTILITY_WORKPAPER_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}"
     )
     _dispose_workpaper_repository()
-    snapshot = client.post("/api/v1/civicutility/account-context", json=ACCOUNT)
-    fetched_snapshot = client.get(
-        f"/api/v1/civicutility/account-context/{snapshot.json()['snapshot_id']}"
+    snapshot = client.post(
+        "/api/v1/civicutility/account-context", headers=STAFF_HEADERS, json=ACCOUNT
     )
-    intake = client.post("/api/v1/civicutility/service-request-intake", json=SERVICE)
+    fetched_snapshot = client.get(
+        f"/api/v1/civicutility/account-context/{snapshot.json()['snapshot_id']}",
+        headers=STAFF_HEADERS,
+    )
+    intake = client.post(
+        "/api/v1/civicutility/service-request-intake", headers=STAFF_HEADERS, json=SERVICE
+    )
     fetched_intake = client.get(
-        f"/api/v1/civicutility/service-request-intake/{intake.json()['intake_id']}"
+        f"/api/v1/civicutility/service-request-intake/{intake.json()['intake_id']}",
+        headers=STAFF_HEADERS,
     )
     _dispose_workpaper_repository()
     monkeypatch.delenv("CIVICUTILITY_WORKPAPER_DB_URL")
@@ -63,23 +74,49 @@ def test_utility_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None
 
 
 def test_get_account_without_persistence_returns_actionable_503(monkeypatch) -> None:
+    monkeypatch.setenv("CIVICUTILITY_STAFF_API_KEY", "test-only-key")
     monkeypatch.delenv("CIVICUTILITY_WORKPAPER_DB_URL", raising=False)
     _dispose_workpaper_repository()
-    response = client.get("/api/v1/civicutility/account-context/example")
+    response = client.get(
+        "/api/v1/civicutility/account-context/example", headers=STAFF_HEADERS
+    )
     assert response.status_code == 503
     assert "Set CIVICUTILITY_WORKPAPER_DB_URL" in response.json()["detail"]["fix"]
 
 
 def test_get_service_request_missing_id_returns_actionable_404(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("CIVICUTILITY_STAFF_API_KEY", "test-only-key")
     db_path = tmp_path / "civicutility-missing.db"
     monkeypatch.setenv(
         "CIVICUTILITY_WORKPAPER_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}"
     )
     _dispose_workpaper_repository()
-    response = client.get("/api/v1/civicutility/service-request-intake/missing")
+    response = client.get(
+        "/api/v1/civicutility/service-request-intake/missing", headers=STAFF_HEADERS
+    )
     _dispose_workpaper_repository()
     monkeypatch.delenv("CIVICUTILITY_WORKPAPER_DB_URL")
 
     assert response.status_code == 404
     assert "POST /api/v1/civicutility/service-request-intake" in response.json()["detail"]["fix"]
     db_path.unlink()
+
+def test_persisted_routes_require_staff_key(monkeypatch) -> None:
+    monkeypatch.setenv("CIVICUTILITY_STAFF_API_KEY", "test-only-key")
+    anonymous = client.post("/api/v1/civicutility/account-context", json=ACCOUNT)
+    assert anonymous.status_code == 403
+    assert anonymous.json()["detail"]["message"] == "Staff role required."
+    wrong_key = client.get(
+        "/api/v1/civicutility/service-request-intake/missing",
+        headers={"X-CivicUtility-Staff-Key": "wrong", "X-CivicUtility-Role": "staff"},
+    )
+    assert wrong_key.status_code == 403
+    assert wrong_key.json()["detail"]["message"] == "Staff API key is missing or invalid."
+    monkeypatch.delenv("CIVICUTILITY_STAFF_API_KEY", raising=False)
+    unconfigured = client.post(
+        "/api/v1/civicutility/service-request-intake",
+        headers=STAFF_HEADERS,
+        json=SERVICE,
+    )
+    assert unconfigured.status_code == 503
+    assert "Staff API key auth is not configured." in unconfigured.text

@@ -18,5 +18,5 @@ Check every test twice before you run it, dispatch it, or build on it. Every tim
 ## Agent-Ready Standard v1.0
 
 - `civicutility/agent_ready.py` mounts the ForkCommons Agent-Ready Standard v1.0 runtime from `townlight_core.agent_ready`; keep public routes, excluded workpaper routes, and `PUBLIC_ROUTES` in sync with `docs/AGENT-API.md` and `docs/llms.txt`.
-- The persisted workpaper routes (`account-context`, `service-request-intake`) have no login check with or without a database; only delegated agent tokens are blocked. Restrict them at the gateway.
+- The persisted workpaper routes (`account-context`, `service-request-intake`) are blocked for delegated agent tokens and require the `X-CivicUtility-Staff-Key` staff key (`CIVICUTILITY_STAFF_API_KEY`) with `X-CivicUtility-Role: staff` (503 when unconfigured; 403 when missing or invalid).
 - Verify with `pytest -q`, `ruff check .`, `scripts/check-civiccore-placeholder-imports.py`, `scripts/verify-docs.sh`, `scripts/verify-release.sh`, and `agent_check.py verify-manifest install-manifest.json`.
