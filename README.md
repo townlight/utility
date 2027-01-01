@@ -37,7 +37,7 @@ python -m pip install -e ".[dev]"
 python -m uvicorn civicutility.main:app --host 127.0.0.1 --port 8142
 ```
 
-Unreleased `main` depends on `townlight-core==1.3.0.dev6`; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
+Unreleased `main` depends on `townlight-core==1.3.0.dev7`; the Windows 1.13.0.3 MSI ships Townlight Utilities 0.2.0 with Townlight Core 1.3.0.dev4.
 
 The historical Townlight Utilities v0.1.1 foundation is pinned to `civiccore==0.3.0`.
 
@@ -81,7 +81,7 @@ flowchart LR
     Client --> MCP[Delegated MCP: POST /api/v1/agent/mcp]
     Discovery --> Policy[Public policy gate and shared rate limiter]
     Public --> Policy
-    Policy --> Core[Townlight Core 1.3.0.dev6 agent_ready runtime]
+    Policy --> Core[Townlight Core 1.3.0.dev7 agent_ready runtime]
     Workpaper --> HumanGate[Human-only gate: blocks delegated agent tokens; staff key required]
     Operator --> StaffKey[Staff-key operator auth]
     MCP --> Store[AgentAccessStore sidecar: civicutility.json]
